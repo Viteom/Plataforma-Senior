@@ -13,8 +13,8 @@ import { ANCHO, BTN } from "./botones";
 import { Dialogo } from "./dialogo";
 import { HojaAyuda } from "./hoja-ayuda";
 
-// Firma original «Kánna by Vasees» (2048 × 361). Nunca se redibuja ni se deforma.
-const LOGO = { src: "/marca/kanna-by-vasees.webp", ancho: 2048, alto: 361 };
+// Logo horizontal de Kánna, solo (la firma «by Vasees» va en el pie). Nunca se redibuja ni se deforma.
+const LOGO = { src: "/marca/kanna-horizontal.svg", ancho: 4541, alto: 1215 };
 
 type Abierto = "menu" | "ayuda" | "lectura" | null;
 
@@ -38,11 +38,12 @@ export function CabeceraWeb() {
         >
           <Image
             src={LOGO.src}
-            alt="Kánna by Vasees · Inicio"
+            alt="Kánna · Inicio"
             width={LOGO.ancho}
             height={LOGO.alto}
             priority
-            className="h-auto w-[clamp(8.875rem,45vw,12.5rem)] dos:w-[14rem]"
+            unoptimized
+            className="h-auto w-[clamp(7.5rem,34vw,9rem)] dos:w-[10rem]"
           />
         </Link>
 
