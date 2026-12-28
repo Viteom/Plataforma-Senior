@@ -75,8 +75,8 @@ const PREGUNTAS: { claves: string[]; texto: string; enlace?: Enlace }[] = [
     enlace: { href: "/mi-perfil", texto: "Ir a Mi perfil" },
   },
   {
-    claves: ["oportunidad", "me interesa", "empresa", "busca", "conectar"],
-    texto: "Cuando una empresa busca una experiencia como la tuya, te llega una oportunidad. Si dices «Me interesa», nuestro equipo los pone en contacto. Ninguna empresa ve tu nombre antes.",
+    claves: ["oportunidad", "me interesa", "acepto conversar", "empresa", "busca", "conectar"],
+    texto: "Cuando una empresa busca una experiencia como la tuya, te llega una oportunidad. Si dices «Acepto conversar», nuestro equipo los pone en contacto. Conversar no te compromete a trabajar: las condiciones llegan después, en un acuerdo. Si tu perfil es reservado, ninguna empresa ve tu nombre antes.",
     enlace: { href: "/oportunidades", texto: "Ver oportunidades" },
   },
   {

@@ -1,5 +1,6 @@
 import { Check, Search } from "lucide-react";
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { AvisoEmpresa } from "@/components/empresa/estado";
 import { TarjetaPerfil } from "@/components/empresa/tarjeta-perfil";
@@ -76,10 +77,15 @@ export default async function Explorar({ searchParams }: { searchParams: Promise
             ))}
           </div>
         ) : (
-          <p className="rounded-md bg-surface p-5">
-            No encontramos perfiles con esa búsqueda. Prueba con otras palabras o cuéntanos el reto en «Buscar por un
-            problema»: nuestro equipo te ayuda a encontrar a la persona.
-          </p>
+          <div role="status" className="flex flex-col items-start gap-3 rounded-md bg-surface p-5">
+            <p>
+              No encontramos perfiles con esa búsqueda. Prueba con otras palabras o cuéntanos el reto en «Buscar por un
+              problema»: nuestro equipo te ayuda a encontrar a la persona.
+            </p>
+            <Link href="/empresa/explorar" className="inline-flex min-h-tap items-center font-bold underline underline-offset-4">
+              Quitar la búsqueda y los filtros
+            </Link>
+          </div>
         )}
       </section>
     </Pantalla>

@@ -201,7 +201,9 @@ export const CasillasCodigo = React.forwardRef<HTMLInputElement, CasillasProps>(
 
 // Dónde va la persona: dos pasos, con número y palabra (no solo color).
 export function PasosEntrada({ paso, medio }: { paso: 1 | 2; medio: MedioCodigo }) {
-  const pasos = [medio === "celular" ? "Tu celular" : "Tu correo", "El código"];
+  // En el paso 1 la persona aún puede elegir: el nombre no da por hecho el correo.
+  const primero = paso === 1 ? "Tu celular o correo" : medio === "celular" ? "Tu celular" : "Tu correo";
+  const pasos = [primero, "El código"];
   return (
     <ol aria-label="Pasos para entrar" className="flex items-center gap-5 text-base">
       {pasos.map((nombre, i) => {

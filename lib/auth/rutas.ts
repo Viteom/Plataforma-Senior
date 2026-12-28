@@ -69,3 +69,12 @@ export function decidirRuta(pathname: string, rol: Rol | null, segundoFactor = f
   if (!rol) return area.prefijos.includes("/equipo") ? ENTRADA_EQUIPO : "/entrar";
   return area.roles.includes(rol) ? null : inicioDe(rol);
 }
+
+// Que la persona sepa por qué la movimos (diseño 03, etapa 6): sin sesión, «entra primero»; en un
+// área que no es la suya, «esa página es de otra área». El motivo no es un dato personal.
+export function conMotivo(pathname: string, destino: string) {
+  if (destino === "/entrar") return "/entrar?motivo=sesion";
+  const desdeEntrada = coincide(pathname, "/entrar") || coincide(pathname, ENTRADA_EQUIPO);
+  if (desdeEntrada || destino === ENTRADA_EQUIPO) return destino;
+  return `${destino}?motivo=sin-permiso`;
+}

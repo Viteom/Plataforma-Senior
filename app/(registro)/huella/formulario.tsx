@@ -2,7 +2,7 @@
 
 import { Check, Mic, PenLine, Phone, Plus, ShieldCheck } from "lucide-react";
 import Link from "next/link";
-import { useActionState, useMemo, useState } from "react";
+import { useActionState, useEffect, useMemo, useState } from "react";
 
 import { ImportarHojaVida } from "@/components/perfil/importar-hoja-vida";
 import { ChipAlternable } from "@/components/huella/chip";
@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Campo, Input, Textarea } from "@/components/ui/campo";
 import { ayudaCapa, MAX_ETIQUETA_LIBRE, nombreCapa, ORDEN_CAPAS, problemaEtiquetaLibre, separarEtiquetas } from "@/lib/capas";
 import { prepararHistoria } from "@/lib/ia/preparar";
+import { borrarBorrador, leerBorrador } from "@/lib/talento/borrador";
 import { EJEMPLO_HISTORIA, PREGUNTAS_GUIA, video } from "@/lib/talento/videos";
 import type { Capa } from "@/lib/ia/tipos";
 
@@ -24,6 +25,11 @@ type Props = { ia: boolean; nombre: string | null; historiaInicial?: string };
 
 export function FormularioHuella({ ia, nombre, historiaInicial }: Props) {
   const [estado, guardar, guardando] = useActionState<EstadoHuella, FormData>(guardarHistoria, {});
+
+  // La historia ya quedó guardada con sesión: el borrador de la pestaña sobra y se borra.
+  useEffect(() => {
+    if (estado.historiaId) borrarBorrador();
+  }, [estado.historiaId]);
 
   if (estado.historiaId) return <Confirmar estado={estado} />;
   return (
@@ -57,6 +63,18 @@ function Contar({
 }) {
   const [modo, setModo] = useState<Modo>(historiaInicial ? "escribir" : "dictar");
   const [historia, setHistoria] = useState(historiaInicial ?? "");
+  const [traida, setTraida] = useState(false);
+
+  // Historia contada antes de entrar (web, /talento/empezar): se trae de la pestaña para no
+  // escribirla dos veces. Sigue siendo editable y no se guarda hasta que la persona envía.
+  useEffect(() => {
+    if (historiaInicial) return;
+    const previo = leerBorrador();
+    if (!previo.historia.trim()) return;
+    setHistoria(previo.historia);
+    setModo("escribir");
+    setTraida(true);
+  }, [historiaInicial]);
   const [talento, setTalento] = useState("");
 
   // Lo mismo que hará el servidor antes de enviarla al asistente: se lo contamos a la persona.
@@ -97,6 +115,11 @@ function Contar({
 
       <form action={guardar} className="flex flex-col gap-6">
         <input type="hidden" name="origen" value={modo === "dictar" ? "dictado" : "escrito"} />
+        {traida && (
+          <p role="status" className="rounded-md bg-exito-fondo p-4 text-exito-texto">
+            Trajimos la historia que escribiste antes de entrar. Revísala y corrígela si quieres antes de guardar.
+          </p>
+        )}
         {modo === "dictar" && (
           <Dictado
             onTexto={(t) => setHistoria((h) => (h ? `${h} ${t}` : t))}

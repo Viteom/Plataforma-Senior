@@ -33,7 +33,7 @@ const pasos = [
     titulo: "Recibir oportunidades",
     puntos: [
       "Cuando una empresa te busque, te avisamos.",
-      "Tú decides: «Me interesa» o «No me interesa».",
+      "Tú decides: «Acepto conversar» o «No me interesa». Conversar no te compromete a trabajar.",
       "Si te interesa, alguien del equipo los pone en contacto.",
     ],
   },

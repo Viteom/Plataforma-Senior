@@ -73,19 +73,18 @@ export default function Ayuda() {
             <h2 id="otras" className="text-xl">
               Otras formas
             </h2>
-            <div className="flex items-start gap-4 rounded-md border-2 border-border-subtle p-5">
-              <MessageCircle aria-hidden className="size-7 shrink-0" />
-              <div className="flex flex-col gap-1">
-                <h3 className="text-lg">WhatsApp del equipo</h3>
-                {WHATSAPP ? (
+            {/* Sin número configurado no se muestra: una opción que no lleva a ningún lado confunde. */}
+            {WHATSAPP && (
+              <div className="flex items-start gap-4 rounded-md border-2 border-border-subtle p-5">
+                <MessageCircle aria-hidden className="size-7 shrink-0" />
+                <div className="flex flex-col gap-1">
+                  <h3 className="text-lg">WhatsApp del equipo</h3>
                   <a href={`https://wa.me/${WHATSAPP}`} className="inline-flex min-h-tap items-center font-bold underline underline-offset-4">
                     Escribir por WhatsApp
                   </a>
-                ) : (
-                  <p className="text-text-muted">Número por definir.</p>
-                )}
+                </div>
               </div>
-            </div>
+            )}
             <Link href="/ayuda/guia" className="flex items-start gap-4 rounded-md border-2 border-border-subtle p-5 transition-colors duration-150 hover:border-text">
               <BookOpenText aria-hidden className="size-7 shrink-0" />
               <span className="flex flex-col gap-1">

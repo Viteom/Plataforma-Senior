@@ -133,9 +133,11 @@ export async function enviarElegidos(_p: Estado, datos: FormData): Promise<Estad
     const { error: e2 } = await supabase.from("connections").update({ estado: "enviada_talento" }).eq("id", id);
     if (e2) {
       return {
-        error: /sin verificar|pausada/.test(e2.message)
-          ? "La empresa no está verificada o está en pausa: verifícala en Empresas antes de enviar."
-          : "No pudimos enviar a las personas elegidas.",
+        error: /perfil en pausa/.test(e2.message)
+          ? "Una de las personas pausó sus invitaciones: quítala de la selección o espera a que las reanude."
+          : /sin verificar|pausada/.test(e2.message)
+            ? "La empresa no está verificada o está en pausa: verifícala en Empresas antes de enviar."
+            : "No pudimos enviar a las personas elegidas.",
       };
     }
   }

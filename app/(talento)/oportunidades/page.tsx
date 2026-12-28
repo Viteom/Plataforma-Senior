@@ -5,6 +5,7 @@ import Link from "next/link";
 import { AvisoDemo } from "@/components/demo/aviso-demo";
 import { Pantalla } from "@/components/layout/pantalla";
 import { Calificacion, Motivos } from "@/components/procesos/campos";
+import { AntesDelAcuerdo, QueSignificaResponder } from "@/components/talento/invitacion";
 import { EscucharPantalla, Reproductor } from "@/components/talento/voz";
 import { CuadroSituacion, LineaProceso } from "@/components/procesos/linea";
 import { BotonAccion } from "@/components/ui/boton-accion";
@@ -52,6 +53,14 @@ export default async function Oportunidades({ searchParams }: { searchParams: Pr
       (!forma || (o.formatos ?? []).includes(forma)),
   );
   const supabase = MODO_DEMO ? null : await crearClienteServidor();
+  // Para explicar qué se revela al responder. Sin dato, se asume reservado (lo más prudente).
+  const reservado = supabase
+    ? await supabase.auth.getUser().then(async ({ data: { user } }) => {
+        if (!user) return true;
+        const { data } = await supabase.from("talent_profiles").select("visibilidad").eq("user_id", user.id).maybeSingle();
+        return data?.visibilidad !== "visible";
+      })
+    : true;
   const cargas = new Map<string, CargaAcuerdo>();
   // Avisos por pensión o subsidio: los calcula la base con lo que la persona contó en privado.
   const avisos = new Map<string, AvisoIngresos[]>();
@@ -145,7 +154,7 @@ export default async function Oportunidades({ searchParams }: { searchParams: Pr
           <ul className="flex flex-col gap-5">
             {turno.map(({ o, s }) => (
               <li key={o.id}>
-                <TarjetaProceso o={o} s={s} carga={cargas.get(o.id)} avisos={avisos.get(o.id)} />
+                <TarjetaProceso o={o} s={s} carga={cargas.get(o.id)} avisos={avisos.get(o.id)} reservado={reservado} />
               </li>
             ))}
           </ul>
@@ -160,7 +169,7 @@ export default async function Oportunidades({ searchParams }: { searchParams: Pr
           <ul className="flex flex-col gap-5">
             {proceso.map(({ o, s }) => (
               <li key={o.id}>
-                <TarjetaProceso o={o} s={s} carga={cargas.get(o.id)} avisos={avisos.get(o.id)} />
+                <TarjetaProceso o={o} s={s} carga={cargas.get(o.id)} avisos={avisos.get(o.id)} reservado={reservado} />
               </li>
             ))}
           </ul>
@@ -193,11 +202,13 @@ function TarjetaProceso({
   s,
   carga,
   avisos = [],
+  reservado,
 }: {
   o: Oportunidad;
   s: Situacion;
   carga?: CargaAcuerdo;
   avisos?: AvisoIngresos[];
+  reservado: boolean;
 }) {
   const campos = { conexion: o.id };
   // La persona responde a la fecha y al acuerdo que está viendo (ver la migración de revisión).
@@ -240,7 +251,8 @@ function TarjetaProceso({
             o.problema ? `Esto es lo que necesita: ${o.problema}` : "Vio tu perfil y quiere hablarte de un trabajo.",
             donde && `Es en ${donde}.`,
             como && `Busca a alguien para: ${como}.`,
-            "Si te interesa, toca Me interesa. Si no, toca No me interesa: tu perfil sigue ahí.",
+            "Aceptar conversar no te compromete a trabajar: las condiciones llegan después, en un acuerdo.",
+            "Si quieres conversar, toca Acepto conversar. Si no, toca No me interesa: tu perfil sigue ahí.",
             "Recuerda: nadie te va a pedir dinero.",
           ]
             .filter(Boolean)
@@ -268,11 +280,13 @@ function TarjetaProceso({
 
       {nueva && (
         <>
-          <BotonAccion accion={meInteresa} campos={campos} texto="Me interesa" ancho="completo" />
+          <QueSignificaResponder origen={o.origen} reservado={reservado} />
+          <BotonAccion accion={meInteresa} campos={campos} texto="Acepto conversar" textoEnviando="Enviando…" ancho="completo" />
           <BotonAccion
             accion={noMeInteresa}
             campos={campos}
             texto="No me interesa"
+            textoEnviando="Enviando…"
             variant="secundario"
             ancho="completo"
           />
@@ -296,9 +310,10 @@ function TarjetaProceso({
       )}
       {o.estado === "acuerdo" && (
         <>
+          <AntesDelAcuerdo />
           <AvisosIngresos avisos={avisos} />
           {MODO_DEMO || (o.acuerdo_revisado_en && carga) ? (
-            <BotonAccion accion={aceptarAcuerdo} campos={conAcuerdo} texto="Acepto el acuerdo" ancho="completo">
+            <BotonAccion accion={aceptarAcuerdo} campos={conAcuerdo} texto="Acepto estas condiciones de trabajo" textoEnviando="Enviando…" ancho="completo">
               {carga && (
                 <div className="flex flex-col gap-2 rounded-md bg-surface p-4">
                   <p className="font-bold">Revisa tu tiempo antes de aceptar</p>
