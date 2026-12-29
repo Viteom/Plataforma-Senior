@@ -1,34 +1,35 @@
-import { ArrowUp } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 
-import { Logo } from "@/components/marca/logo";
 import { MODO_DEMO } from "@/lib/demo";
-import { CREDITOS } from "@/lib/web/contenido";
 
-import { MARCO } from "./marco";
+import { ANCHO, BTN } from "./botones";
 
 const COLUMNAS = [
   {
-    titulo: "Para talento",
+    titulo: "Para mí",
     enlaces: [
       { href: "/talento", texto: "Cómo funciona" },
-      { href: "/entrar", texto: "Crear mi perfil" },
-      { href: "/talento#formas", texto: "Formas de trabajar" },
+      { href: "/talento/empezar", texto: "Contar mi historia" },
+      { href: "/talento#formas", texto: "Formas de participar" },
+      { href: "/entrar", texto: "Entrar" },
     ],
   },
   {
     titulo: "Para organizaciones",
     enlaces: [
-      { href: "/organizaciones", texto: "Encontrar talento" },
-      { href: "/entrar?para=empresa", texto: "Contar un reto" },
-      { href: "/campo", texto: "Talento del campo" },
+      { href: "/organizaciones", texto: "Cómo funciona" },
+      { href: "/organizaciones/reto", texto: "Contar mi reto" },
+      { href: "/organizaciones/explorar", texto: "Explorar capacidades" },
+      { href: "/entrar?para=empresa", texto: "Entrar como organización" },
     ],
   },
   {
     titulo: "Kánna",
     enlaces: [
-      { href: "/confianza", texto: "Confianza y seguridad" },
-      { href: "/privacidad", texto: "Privacidad" },
+      { href: "/campo", texto: "Campo y oficios" },
+      { href: "/confianza", texto: "Confianza y privacidad" },
+      { href: "/privacidad", texto: "Política de privacidad" },
       { href: "/ayuda", texto: "Ayuda" },
     ],
   },
@@ -45,26 +46,33 @@ const DEMO = [
 
 const enlace = "inline-flex min-h-tap items-center text-lg underline-offset-4 hover:underline";
 
-// El cierre de todas las páginas: la salida humana es el titular («Te llamamos») y debajo, los
-// enlaces por público, la firma y los créditos de las fotos.
+// Pie de la web (diseño 03): papel claro, la firma original, enlaces por público, la salida humana
+// y la aclaración sobre las imágenes de campaña.
 export function PieWeb() {
   return (
-    <footer className="bg-deep text-on-deep">
-      <div className={`${MARCO} flex flex-col gap-16 pt-12 pb-28 lg:gap-24`}>
-        <div className="flex flex-wrap items-start justify-between gap-6">
-          <div className="flex max-w-[40ch] flex-col gap-4">
-            <Logo alto={36} negativo />
-            <p className="text-lg">Conectamos personas con trayectoria con organizaciones que buscan talento para nuevos retos. En Colombia.</p>
+    <footer className="mt-14 bg-surface py-10">
+      <div className={`${ANCHO} flex flex-col gap-10`}>
+        <div className="flex flex-wrap items-center justify-between gap-6">
+          <Image
+            src="/marca/kanna-by-vasees.webp"
+            alt="Kánna by Vasees"
+            width={2048}
+            height={361}
+            className="h-auto w-[13.75rem]"
+          />
+          <div className="flex flex-wrap gap-2">
+            <Link href="/ayuda#llameme" className={BTN.primario}>
+              Quiero que me llamen
+            </Link>
+            <Link href="/ayuda" className={BTN.blanco}>
+              Pedir ayuda
+            </Link>
           </div>
-          <a href="#contenido" className="inline-flex min-h-tap items-center gap-2 text-lg font-bold underline underline-offset-4">
-            <ArrowUp aria-hidden className="size-5" />
-            Volver arriba
-          </a>
         </div>
 
-        <nav aria-label="Pie de página" className="grid gap-10 sm:grid-cols-3">
+        <nav aria-label="Pie de página" className="grid gap-8 sm:grid-cols-3">
           {COLUMNAS.map((c) => (
-            <div key={c.titulo} className="flex flex-col gap-2">
+            <div key={c.titulo} className="flex flex-col gap-1">
               <h2 className="text-xl font-bold">{c.titulo}</h2>
               <ul>
                 {c.enlaces.map((e) => (
@@ -79,19 +87,8 @@ export function PieWeb() {
           ))}
         </nav>
 
-        <div className="flex flex-col gap-4">
-          <p className="text-xl">¿Prefieres hablar con una persona?</p>
-          <Link
-            href="/ayuda"
-            className="titular-marca w-fit text-gigante text-accent underline decoration-4 underline-offset-[0.12em] transition-opacity duration-150 hover:opacity-90"
-          >
-            Te llamamos
-          </Link>
-          <p className="max-w-[44ch] text-lg">Deja tu celular en Ayuda y una persona del equipo te llama en la mañana o en la tarde.</p>
-        </div>
-
         {MODO_DEMO && (
-          <nav aria-labelledby="demo" className="flex flex-col gap-2 rounded-md bg-primary p-5">
+          <nav aria-labelledby="demo" className="flex flex-col gap-2 rounded-[1.25rem] bg-aviso p-5">
             <h2 id="demo" className="text-lg font-bold">
               Demostración: entra a cada área
             </h2>
@@ -107,21 +104,11 @@ export function PieWeb() {
           </nav>
         )}
 
-        <div className="flex flex-col gap-4 text-base lg:flex-row lg:items-end lg:justify-between">
-          <p className="font-display text-titular font-extrabold tracking-tight">
-            Experiencia <span className="font-editorial font-normal italic">que abre posibilidades.</span>
-          </p>
-          <p className="max-w-[60ch]">
-            Perfiles de ejemplo. Los retratos son fotos de banco de Pexels, de uso libre. Las fotos del campo son{" "}
-            {CREDITOS.map((c, i) => (
-              <span key={c.url}>
-                {i > 0 && " y "}
-                <a href={c.url} className="underline underline-offset-4">
-                  «{c.obra}»
-                </a>
-              </span>
-            ))}
-            , de {CREDITOS[0].autor} en Wikimedia Commons ({CREDITOS[0].licencia}).
+        <div className="flex flex-col gap-3 text-base text-text-muted">
+          <p>Nadie de Kánna ni de una organización te va a pedir dinero por una oportunidad.</p>
+          <p className="max-w-[80ch]">
+            Los retratos y las escenas de campaña son imágenes ilustrativas: no son perfiles, clientes ni testimonios
+            reales.
           </p>
         </div>
       </div>

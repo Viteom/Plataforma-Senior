@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Campo, Input, Textarea } from "@/components/ui/campo";
 import { useAccion } from "@/components/ui/use-accion";
+import { borrarReto, leerReto } from "@/lib/empresa/borrador-reto";
 import { formasContratar, modalidades } from "@/lib/formas";
 import type { EntradaTaxonomia } from "@/lib/ia/huella";
 import { PLAZOS } from "@/lib/reto";
@@ -19,9 +20,34 @@ export function FormularioProblema({ taxonomia }: { taxonomia: EntradaTaxonomia[
   const { estado, enviar: crear, pendiente: creando, alEnviar } = useAccion<Estado>(crearNecesidad, {});
   // El reto alimenta las sugerencias de requisitos mientras se escribe.
   const [reto, setReto] = useState("");
+  const [intentado, setIntentado] = useState("");
+  const [traido, setTraido] = useState(false);
+
+  // Reto escrito antes de entrar (web, /organizaciones/reto): se trae de la pestaña, editable.
+  useEffect(() => {
+    const previo = leerReto();
+    if (!previo.reto.trim()) return;
+    setReto(previo.objetivo.trim() ? `${previo.reto.trim()}\n\nQué nos gustaría conseguir: ${previo.objetivo.trim()}` : previo.reto);
+    setIntentado(previo.intentado);
+    setTraido(true);
+  }, []);
 
   return (
-    <form action={crear} onSubmit={alEnviar} className="flex flex-col gap-8">
+    <form
+      action={crear}
+      onSubmit={(e) => {
+        alEnviar(e);
+        // Al enviar el reto real con sesión, el borrador de la pestaña sobra. Si el servidor
+        // rechaza algo, el texto sigue en el formulario (useAccion no lo vacía).
+        borrarReto();
+      }}
+      className="flex flex-col gap-8"
+    >
+      {traido && (
+        <p role="status" className="rounded-md bg-exito-fondo p-4 text-exito-texto">
+          Trajimos el reto que escribiste antes de entrar. Revísalo y completa lo que falta.
+        </p>
+      )}
       <Campo
         id="problema"
         etiqueta="¿Qué reto necesitas resolver?"
@@ -35,7 +61,17 @@ export function FormularioProblema({ taxonomia }: { taxonomia: EntradaTaxonomia[
         etiqueta="¿Qué han intentado hasta ahora? (opcional)"
         ayuda="Así la persona llega sabiendo lo que no funcionó."
       >
-        {(p) => <Textarea {...p} name="intentado" rows={3} maxLength={800} className={`${p.className} min-h-28`} />}
+        {(p) => (
+          <Textarea
+            {...p}
+            name="intentado"
+            rows={3}
+            maxLength={800}
+            value={intentado}
+            onChange={(e) => setIntentado(e.target.value)}
+            className={`${p.className} min-h-28`}
+          />
+        )}
       </Campo>
 
       <fieldset>

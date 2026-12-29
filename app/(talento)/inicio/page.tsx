@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { AvisoBienestar } from "@/components/bienestar/aviso";
+import { Disponibilidad, type EstadoPerfil } from "@/components/talento/disponibilidad";
 import { EscucharPantalla, TarjetaVideo } from "@/components/talento/voz";
 import { Button } from "@/components/ui/button";
 import { listarOportunidades } from "@/lib/datos/consultas";
@@ -15,7 +16,7 @@ export const metadata: Metadata = { title: "Inicio" };
 
 // Inicio del talento: lo que le toca primero, en grande; después videos cortos y atajos. Sin párrafos.
 export default async function Inicio() {
-  const [nuevas, { nombre, falta }] = await Promise.all([
+  const [nuevas, { nombre, falta, estado }] = await Promise.all([
     listarOportunidades().then((o) => o.filter((x) => x.estado === "enviada_talento").length),
     miAvance(),
   ]);
@@ -63,6 +64,8 @@ export default async function Inicio() {
           </Button>
         </div>
       </section>
+
+      {estado && <Disponibilidad estado={estado} />}
 
       {falta.length > 0 && (
         <section aria-labelledby="falta" className="flex flex-col gap-3 rounded-lg bg-raised p-5 shadow-tarjeta">
@@ -152,15 +155,15 @@ type Falta = { href: string; titulo: string; tiempo: string };
 
 // El nombre y lo que falta para que el perfil reciba oportunidades. Quien entró con lo mínimo
 // («Entrar ya y completar después») lo ve aquí y lo llena cuando quiera.
-async function miAvance(): Promise<{ nombre: string | null; falta: Falta[] }> {
-  if (MODO_DEMO) return { nombre: "Gloria", falta: [] };
+async function miAvance(): Promise<{ nombre: string | null; falta: Falta[]; estado: EstadoPerfil | null }> {
+  if (MODO_DEMO) return { nombre: "Gloria", falta: [], estado: "publicado" };
   const supabase = await crearClienteServidor();
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { nombre: null, falta: [] };
-  const { data: perfil } = await supabase.from("talent_profiles").select("id, nombre").eq("user_id", user.id).maybeSingle();
-  if (!perfil) return { nombre: null, falta: [] };
+  if (!user) return { nombre: null, falta: [], estado: null };
+  const { data: perfil } = await supabase.from("talent_profiles").select("id, nombre, estado").eq("user_id", user.id).maybeSingle();
+  if (!perfil) return { nombre: null, falta: [], estado: null };
   const [{ count: formas }, { count: etiquetas }] = await Promise.all([
     supabase.from("talent_offers").select("id", { count: "exact", head: true }).eq("talent_id", perfil.id),
     supabase.from("footprint_tags").select("id", { count: "exact", head: true }).eq("talent_id", perfil.id).eq("confirmada", true),
@@ -168,5 +171,9 @@ async function miAvance(): Promise<{ nombre: string | null; falta: Falta[] }> {
   const falta: Falta[] = [];
   if (!etiquetas) falta.push({ href: "/huella", titulo: "Contar tu experiencia", tiempo: "Hablando, unos 5 minutos" });
   if (!formas) falta.push({ href: "/mi-perfil#formas", titulo: "Decir cómo quieres trabajar", tiempo: "3 preguntas" });
-  return { nombre: (perfil.nombre as string | null)?.trim().split(/\s+/)[0] || null, falta };
+  return {
+    nombre: (perfil.nombre as string | null)?.trim().split(/\s+/)[0] || null,
+    falta,
+    estado: perfil.estado as EstadoPerfil,
+  };
 }

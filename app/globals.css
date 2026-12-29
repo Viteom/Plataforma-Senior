@@ -1,54 +1,62 @@
 @import "tailwindcss";
 
 /*
-  Tokens de marca Kánna (brandbook: https://claude.ai/artifact/V7A3pmoq1R8xU4WdwoU1cv).
+  Tokens de marca Kánna by Vasees (diseño de producto 03, diciembre de 2026).
   Cambiar solo estos valores, nunca colores literales en componentes.
-  Paleta «Azul noche y maíz» (27 oct 2026; reemplaza tierra y maíz).
-  Contrastes verificados (WCAG 2.2 AA): azul noche/crema 12,4:1, blanco/azul noche 14,2:1,
-  azul noche/maíz 10,2:1, crema/noche profunda 14,7:1, maíz/noche profunda 12,0:1, tinta suave/crema 6,7:1.
-  Prohibido: azul noche sobre noche profunda (1,2:1) y maíz sobre crema o blanco (no se lee).
-  Proporción: casi todo crema, dos momentos oscuros (noche profunda) por página como máximo.
-  El maíz es la «cana»: escaso, nunca como texto sobre crema ni blanco.
+  Paleta: lienzo blanco, azul #1D3BFE para la acción principal, verde noche #042F29 para el
+  contraste, tinta #121923, menta y lila como campos de color. Los degradados solo como fondo.
+  Contrastes verificados (WCAG 2.2 AA): blanco/azul 6,7:1, tinta/blanco 17,6:1, azul/lila 5,5:1,
+  azul/menta 6,0:1, blanco/verde noche 13,4:1, maíz/verde noche 10,1:1, tinta suave/blanco 6,4:1.
+  Prohibido: azul sobre verde noche (1,8:1) y maíz como texto sobre blanco (no se lee).
+  El maíz queda como acento eventual: escaso, nunca como texto sobre blanco ni sobre papel.
 */
 @theme {
   --color-*: initial;
-  --color-bg: #f6efe4; /* crema cálido */
-  --color-surface: #ebe2d3; /* crema-200, superficie hundida */
-  --color-surface-strong: #dcd0bd;
+  --color-bg: #ffffff; /* lienzo blanco */
+  --color-surface: #f5f6fa; /* papel: paneles y superficies hundidas */
+  --color-surface-strong: #d6dbe3; /* línea */
   --color-raised: #ffffff; /* tarjetas elevadas */
-  --color-text: #141414; /* casi negro */
-  --color-text-muted: #5a5249;
-  --color-border: #7d746a; /* borde de controles, 4:1 sobre crema */
-  --color-border-subtle: #dcd0bd;
-  --color-primary: #1e2a47; /* azul noche: marca y acciones */
-  --color-primary-hover: #2c3b60;
+  --color-text: #121923; /* tinta */
+  --color-text-muted: #4a5262; /* 7,9:1 sobre blanco */
+  --color-border: #696e82; /* borde de controles, 5,1:1 sobre blanco */
+  --color-border-subtle: #d6dbe3;
+  --color-primary: #1d3bfe; /* azul: la acción principal */
+  --color-primary-hover: #1023ba;
   --color-on-primary: #ffffff;
-  --color-accent: #fad86a; /* maíz */
-  --color-on-accent: #1e2a47;
-  --color-accent-hover: #f2c94c;
-  --color-deep: #141d33; /* noche profunda: momentos oscuros (confianza, pie) */
-  --color-on-deep: #f6efe4;
-  --color-focus: #1e2a47;
+  --color-accent: #ffcf43; /* maíz: acento eventual */
+  --color-on-accent: #121923;
+  --color-accent-hover: #f5bf24;
+  --color-deep: #042f29; /* verde noche: momentos de contraste (bandas, pie) */
+  --color-on-deep: #ffffff;
+  --color-focus: #1726ad;
   --color-danger: #b42318; /* siempre con ícono y palabra */
-  --color-success: #1e2a47;
+  --color-success: #13522d;
   --color-white: #ffffff;
-  /* Web informativa (home 2026-11): fondos neutros, tinta fría y una línea propia para el campo.
-     tinta-suave solo en titulares grandes (3:1, AA texto grande). campo-acento sobre campo: 5,6:1. */
-  --color-azul-claro: #b9c6e8; /* texto suave sobre noche profunda: 10,1:1 */
-  --color-neutro: #f1f0ec;
-  --color-neutro-2: #e8e6e0;
-  --color-tinta: #121722;
-  --color-tinta-suave: #656972;
-  --color-noche-suave: #7f8aa8;
-  --color-campo: #3a4128;
-  --color-campo-claro: #e9e3d2;
-  --color-campo-acento: #c9b37e;
-  --color-exito-fondo: #dff1e6;
-  --color-exito-texto: #1e5a38;
+  /* Campos de color de la campaña y estados de selección. */
+  --color-menta: #d2f9e1;
+  --color-lila: #e9e7ff;
+  --color-lila-fuerte: #c4bcff;
+  --color-azul-suave: #edf0ff; /* fondo al pasar el cursor */
+  --color-seleccion: #e8ecff; /* opción elegida; el texto va en azul-oscuro */
+  --color-azul-oscuro: #1126b5; /* texto sobre seleccion: 8,3:1 */
+  --color-aviso: #fff0cc; /* aviso suave, con tinta */
+  --color-linea: #d6dbe3;
+  /* Nombres heredados de la web anterior: se conservan para no romper pantallas internas. */
+  --color-azul-claro: #cfe9dc; /* texto suave sobre verde noche: 10,6:1 */
+  --color-neutro: #f5f6fa;
+  --color-neutro-2: #e9ecf2;
+  --color-tinta: #121923;
+  --color-tinta-suave: #4f5664;
+  --color-noche-suave: #6f7a8c;
+  --color-campo: #13522d;
+  --color-campo-claro: #d2f9e1;
+  --color-campo-acento: #ffcf43;
+  --color-exito-fondo: #d2f9e1;
+  --color-exito-texto: #13522d;
   --color-transparent: transparent;
 
-  --font-sans: var(--font-atkinson), system-ui, sans-serif; /* toda la app */
-  --font-web: var(--font-geist), "Helvetica Neue", Arial, sans-serif; /* web informativa */
+  --font-sans: var(--font-atkinson), system-ui, sans-serif; /* lectura y controles */
+  --font-web: var(--font-atkinson), system-ui, sans-serif; /* la web también se lee en Atkinson */
   --font-display: var(--font-bricolage), "Arial Black", system-ui, sans-serif; /* titulares de marca */
   --font-editorial: var(--font-instrument), Georgia, serif; /* remates en cursiva */
 
@@ -85,10 +93,24 @@
   --text-seccion--line-height: 1.03;
   --text-oficio: clamp(1.75rem, 3.1vw, 2.9rem);
   --text-oficio--line-height: 1.1;
+  /* Campaña (Bricolage Grotesque 540, diseño 03): portada, sección y tarjeta. En rem: crecen con el zoom. */
+  --text-portada: clamp(2.44rem, 1.35rem + 4.3vw, 5.3rem);
+  --text-portada--line-height: 1.02;
+  --text-campana: clamp(2.25rem, 1.45rem + 2.9vw, 4.2rem);
+  --text-campana--line-height: 1.02;
+  --text-tarjeta: 2rem;
+  --text-tarjeta--line-height: 1.12;
+  /* Títulos de los pasos (Atkinson negrita). */
+  --text-paso: clamp(2rem, 1.4rem + 1.6vw, 2.9rem);
+  --text-paso--line-height: 1.07;
 
   --radius-sm: 0.5rem; /* campos */
   --radius-md: 1rem; /* avisos y tarjetas pequeñas */
+  --radius-campo: 0.875rem; /* campos de la campaña (14 px) */
   --radius-lg: 1.75rem; /* tarjetas y puertas */
+  --radius-tarjeta: 1.625rem; /* tarjetas de la campaña (26 px) */
+  --radius-panel: 2.125rem; /* paneles en escritorio (34 px) */
+  --radius-panel-movil: 1.5625rem; /* paneles en celular (25 px) */
   --radius-retrato: 2.75rem; /* retratos altos de la web */
 
   --shadow-float: 0 8px 24px rgb(0 0 0 / 0.16);
@@ -101,7 +123,12 @@
   --spacing-tap: 2.75rem; /* 44 px: mínimo para todo lo interactivo */
   --spacing-action: 3.5rem; /* 56 px: acciones principales */
 
-  --container-web: 90rem; /* ancho de la web informativa */
+  --container-web: 91rem; /* 1456 px: ancho máximo del contenido */
+
+  /* Puntos de quiebre del diseño 03: la navegación pasa a Menú a 1150 px; la bienvenida, a una
+     columna a 900 px. */
+  --breakpoint-menu: 71.875rem;
+  --breakpoint-dos: 56.3125rem;
 }
 
 @layer base {
@@ -156,193 +183,14 @@
   }
 }
 
-/*
-  Web informativa: capítulos de color a sangre, titulares de marca y movimiento.
-  Todo lo que se mueve tiene salida sin movimiento (prefers-reduced-motion arriba).
-*/
-@layer components {
-  .titular-marca {
-    font-family: var(--font-display);
-    font-weight: 800;
-    letter-spacing: -0.035em;
-    text-wrap: balance;
-  }
-
-  /* Retrato en grabado: líneas sobre color plano con borde blanco grueso (borde-retrato). */
-  .retrato {
-    border: clamp(6px, 1vw, 12px) solid var(--color-white);
-  }
-
-  /* Entrada de cada parte de una sección. Solo se esconde si el script ya cargó. */
-  .movimiento [data-aparecer]:not([data-visto]) {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  [data-aparecer] {
-    transition:
-      opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
-    transition-delay: var(--retraso, 0ms);
-  }
-
-  /* Persiana: el retrato principal se abre desde abajo y la imagen se asienta. */
-  .persiana {
-    animation: persiana 1100ms cubic-bezier(0.65, 0, 0.35, 1) both;
-  }
-  .persiana img {
-    animation: asentar 1400ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-
-  /* Banda de oficios que corre de derecha a izquierda. */
-  .banda-pista {
-    animation: banda 60s linear infinite;
-  }
-  .banda[data-pausa="true"] .banda-pista,
-  .banda:hover .banda-pista,
-  .banda:focus-within .banda-pista {
-    animation-play-state: paused;
-  }
-
-  /* Pasos en acordeón horizontal: <details> abierto toma el ancho; los demás quedan en franja. */
-  @media (min-width: 64rem) {
-    .acordeon {
-      height: 34rem;
-    }
-    .acordeon details {
-      flex: 1 1 5.5rem;
-      min-width: 5.5rem;
-      transition: flex-grow 450ms cubic-bezier(0.65, 0, 0.35, 1);
-      overflow: hidden;
-      position: relative;
-    }
-    .acordeon details[open] {
-      flex-grow: 8;
-    }
-    .acordeon details:not([open]) > summary {
-      position: absolute;
-      inset: 0;
-      writing-mode: vertical-rl;
-      transform: rotate(180deg);
-      padding: 1.5rem 1.25rem;
-    }
-  }
-  .acordeon summary::-webkit-details-marker {
-    display: none;
-  }
-}
-
-@keyframes persiana {
-  from {
-    clip-path: inset(100% 0 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-@keyframes asentar {
-  from {
-    transform: scale(1.12);
-  }
-  to {
-    transform: scale(1);
-  }
-}
-
-@keyframes banda {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .movimiento [data-aparecer]:not([data-visto]) {
-    opacity: 1;
-    transform: none;
-  }
-  .banda-pista {
-    animation: none;
-  }
-}
-
-/* ── Home (maqueta aprobada el 1 de noviembre de 2026) ── */
-/* Resaltador de maíz detrás de una palabra del titular (texto en tinta, nunca maíz sobre crema).
-   Se pinta de izquierda a derecha al entrar en pantalla; sin soporte o con movimiento reducido,
-   queda pintado desde el principio. */
-.resaltado {
-  padding-inline: 0.1em;
-  margin-inline: -0.1em;
-  border-radius: 0.12em;
-  color: var(--color-tinta);
-  background: linear-gradient(var(--color-accent), var(--color-accent)) no-repeat 0 88% / 100% 78%;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-}
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .resaltado {
-      animation: resaltar linear both;
-      animation-timeline: view();
-      animation-range: entry 60% cover 40%;
-    }
-  }
-}
-@keyframes resaltar {
-  from {
-    background-size: 0% 78%;
-  }
-}
-
-@layer components {
-  /* Banner: velo para leer el titular blanco sobre los retratos. */
-  .velo-banner {
-    background:
-      radial-gradient(ellipse 70% 55% at 50% 52%, rgb(8 11 20 / 0.62), rgb(8 11 20 / 0.15) 70%),
-      linear-gradient(rgb(8 11 20 / 0.45), transparent 22%);
-  }
-  .respira {
-    animation: respira 14s ease-in-out infinite alternate;
-  }
-  /* Talento del campo: semitono sobre el verde tierra. */
-  .semitono::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: url("/web/home/caficultor-cafetal.webp") left center / cover;
-    filter: grayscale(1) contrast(1.3);
-    mix-blend-mode: multiply;
-    opacity: 0.55;
-    mask-image: radial-gradient(circle, #000 42%, transparent 46%);
-    mask-size: 7px 7px;
-  }
-}
-
-@keyframes respira {
-  from {
-    transform: scale(1.04);
-  }
-  to {
-    transform: scale(1.1);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .respira {
-    animation: none;
-  }
-}
-
 /* ── Pantallas del talento (misma línea de la web, 1 de noviembre de 2026) ──
-   El fondo neutro de la web y las superficies en gris claro. Los titulares en Geist; el texto de
-   lectura sigue en Atkinson Hyperlegible. */
+   El papel de la web y las superficies en gris claro. Titulares y lectura en Atkinson Hyperlegible;
+   los titulares de campaña quedan para la web. */
 .talento {
   --color-bg: var(--color-neutro);
   --color-surface: var(--color-neutro-2);
-  --color-surface-strong: #dcd9d1;
-  --color-border-subtle: #dcd9d1;
+  --color-surface-strong: var(--color-linea);
+  --color-border-subtle: var(--color-linea);
   background: var(--color-neutro);
 }
 
@@ -429,6 +277,22 @@ html[data-contraste="alto"] {
   --color-tinta: #000000;
   --color-tinta-suave: #1f1f1f;
   --color-danger: #8f1209;
+  --color-menta: #ffffff;
+  --color-lila: #ffffff;
+  --color-azul-suave: #f2f2f2;
+  --color-seleccion: #000000;
+  --color-azul-oscuro: #ffffff;
+  --color-aviso: #ffffff;
+  --color-deep: #000000;
+}
+
+/* Con alto contraste los fondos de campaña se aplanan y los paneles llevan borde. */
+html[data-contraste="alto"] .fondo-luz {
+  background: #ffffff;
+}
+html[data-contraste="alto"] :is(.panel-kanna, .tarjeta-kanna) {
+  outline: 2px solid #000000;
+  outline-offset: -2px;
 }
 
 html[data-enlaces="subrayados"] a {
@@ -436,30 +300,53 @@ html[data-enlaces="subrayados"] a {
   text-underline-offset: 0.2em;
 }
 
-/* ── Páginas internas en la línea del home (Soy talento, Soy empresa) ──
-   El mismo fondo neutro, la tinta fría y los titulares en Geist del home, sin tocar las piezas:
-   dentro de .linea-home cambian los valores de los tokens y la letra del titular de marca. */
-.linea-home {
-  --color-bg: var(--color-neutro);
-  --color-surface: var(--color-neutro-2);
-  --color-surface-strong: #dcd9d1;
-  --color-border-subtle: #dcd9d1;
-  --color-text: var(--color-tinta);
-  background: var(--color-neutro);
-  color: var(--color-tinta);
-  font-family: var(--font-web);
+/* ── Campaña Kánna by Vasees (diseño de producto 03, diciembre de 2026) ──
+   Titulares en Bricolage Grotesque 540; lectura y controles en Atkinson Hyperlegible.
+   El degradado «luz» es solo fondo: el texto encima siempre va en tinta. */
+@layer components {
+  .titular-campana {
+    font-family: var(--font-display);
+    font-weight: 540;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+  .fondo-luz {
+    background:
+      radial-gradient(ellipse at 95% 95%, #b4f0db, transparent 52%),
+      radial-gradient(ellipse at 20% 80%, #cac4ff, transparent 60%),
+      linear-gradient(110deg, #f5f6ff, #c5dfff);
+  }
+  .panel-kanna {
+    border-radius: var(--radius-panel-movil);
+    overflow: hidden;
+    position: relative;
+  }
+  @media (min-width: 56.3125rem) {
+    .panel-kanna {
+      border-radius: var(--radius-panel);
+    }
+  }
+  .tarjeta-kanna {
+    border-radius: var(--radius-tarjeta);
+    overflow: hidden;
+    position: relative;
+  }
+  /* Diálogos nativos de la web: fondo velado y entrada suave. */
+  .dialogo-kanna::backdrop {
+    background: rgb(9 34 55 / 0.57);
+  }
+  .dialogo-kanna[open] {
+    animation: aparecer-dialogo 180ms ease-out;
+  }
+  .jump {
+    scroll-margin-top: 7rem;
+  }
 }
 
-@layer components {
-  .linea-home .titular-marca {
-    font-family: var(--font-web);
-    font-weight: 500;
-    letter-spacing: -0.04em;
-  }
-  /* Los subtítulos que usaban la letra de marca también pasan a Geist. */
-  .linea-home .font-display {
-    font-family: var(--font-web);
-    font-weight: 600;
-    letter-spacing: -0.03em;
+@keyframes aparecer-dialogo {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
   }
 }

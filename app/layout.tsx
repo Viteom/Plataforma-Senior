@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { Suspense } from "react";
 
+import { AvisoAcceso } from "@/components/estados/aviso-acceso";
+import { AvisoConexion } from "@/components/estados/aviso-conexion";
 import { Accesibilidad } from "@/components/layout/accesibilidad";
 import { ToqueActivo } from "@/components/layout/toque-activo";
 import { esProduccion } from "@/lib/ambiente";
@@ -18,17 +21,10 @@ const atkinson = localFont({
   display: "swap",
 });
 
-// Letras de marca: solo en titulares grandes de la web. La app se lee en Atkinson.
+// Letra de campaña: solo en titulares de la web (peso 540 en el diseño 03). La app se lee en Atkinson.
 const bricolage = localFont({
-  src: [{ path: "./fonts/bricolagegrotesque/BricolageGrotesque[opsz,wdth,wght].ttf", weight: "600 800", style: "normal" }],
+  src: [{ path: "./fonts/bricolagegrotesque/BricolageGrotesque[opsz,wdth,wght].ttf", weight: "200 800", style: "normal" }],
   variable: "--font-bricolage",
-  display: "swap",
-});
-
-// Web informativa: una sans limpia para los titulares en dos tonos. La app sigue en Atkinson.
-const geist = localFont({
-  src: [{ path: "./fonts/geist/Geist[wght].ttf", weight: "400 600", style: "normal" }],
-  variable: "--font-geist",
   display: "swap",
 });
 
@@ -53,12 +49,12 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#f6efe4",
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es-CO" className={`${atkinson.variable} ${bricolage.variable} ${geist.variable} ${instrument.variable}`}>
+    <html lang="es-CO" className={`${atkinson.variable} ${bricolage.variable} ${instrument.variable}`}>
       <body className="min-h-dvh antialiased">
         {/* Aplica la letra grande y el contraste guardados antes de pintar, para que no parpadee.
             Es un archivo propio y no un script en línea: así la política de contenido lo deja pasar. */}
@@ -71,11 +67,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Saltar al contenido
         </a>
         {/* Con Supabase conectado y fuera de producción: que nadie confunda pruebas con datos reales. */}
+        {/* Ocupa su propio espacio arriba de todo (no flota): nunca tapa el logo, el foco ni los enlaces. */}
         {supabaseConfigurado && !esProduccion && (
-          <p className="bg-accent px-4 py-1 text-center text-sm font-bold text-on-accent">
+          <p role="note" className="bg-aviso px-4 py-2 text-center text-base font-bold text-text">
             Ambiente de pruebas: los datos son de ejemplo
           </p>
         )}
+        <AvisoConexion />
+        <Suspense fallback={null}>
+          <AvisoAcceso />
+        </Suspense>
         {children}
         <Accesibilidad />
         <ToqueActivo />

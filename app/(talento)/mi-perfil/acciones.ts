@@ -73,13 +73,24 @@ export async function cambiarVisibilidad(datos: FormData) {
   revalidatePath("/mi-perfil");
 }
 
-// Pausar oculta el perfil a las empresas sin borrar nada.
-export async function cambiarEstado(datos: FormData) {
+// Pausar oculta el perfil a las organizaciones y detiene las invitaciones nuevas (la base lo
+// garantiza: ver 20261228000001_pausa_detiene_invitaciones.sql). No borra nada: lo que ya llegó y
+// lo que está en curso sigue, y el historial se conserva.
+export async function cambiarDisponibilidad(_p: Estado, datos: FormData): Promise<Estado> {
   const estado = datos.get("estado") === "pausado" ? "pausado" : "publicado";
+  if (MODO_DEMO) return { aviso: "En la demostración no se guarda nada." };
   const { supabase, perfil } = await sesion();
-  if (perfil.estado === "borrador") return; // sin huella confirmada no se publica
-  await supabase.from("talent_profiles").update({ estado }).eq("id", perfil.id);
+  if (perfil.estado === "borrador") return { error: "Tu perfil todavía no está publicado: primero cuenta tu historia." };
+  const { error } = await supabase.from("talent_profiles").update({ estado }).eq("id", perfil.id);
+  if (error) return { error: ERROR };
   revalidatePath("/mi-perfil");
+  revalidatePath("/inicio");
+  return {
+    aviso:
+      estado === "pausado"
+        ? "Listo. Pausamos las invitaciones nuevas. Lo que ya tienes sigue igual."
+        : "Listo. Las organizaciones verificadas pueden volver a invitarte.",
+  };
 }
 
 // Pensión o subsidio: privado, solo para avisarle a la persona antes de aceptar un acuerdo.

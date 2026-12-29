@@ -235,8 +235,9 @@ export function Visibilidad({ visibilidad }: { visibilidad: "reservado" | "visib
       <p>
         <span className="font-bold">{reservado ? "Reservado." : "Visible."}</span>{" "}
         {reservado
-          ? "Las empresas ven tu experiencia, pero no tu nombre ni tu foto."
-          : "Las empresas ven tu nombre, tu foto y tu historia."}
+          ? "Las organizaciones verificadas ven tu experiencia, pero no tu nombre ni tu foto. Los conoce solo la organización con la que aceptas conversar, cuando la conversación se abre."
+          : "Las organizaciones verificadas ven tu nombre, tu foto y tu historia."}{" "}
+        Tu fecha de nacimiento, tu celular y tu situación de pensión nunca se muestran.
       </p>
     </div>
   );

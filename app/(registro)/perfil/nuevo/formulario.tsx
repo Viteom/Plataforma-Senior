@@ -26,6 +26,7 @@ import {
   type BorradorPerfil,
   type Errores,
 } from "@/lib/perfil/validar";
+import { leerBorrador, tieneTrabajo } from "@/lib/talento/borrador";
 import { cn } from "@/lib/utils";
 
 import { guardarPerfil, type EstadoPerfil } from "./acciones";
@@ -45,6 +46,21 @@ export function FormularioPerfil({ guias, presenciales }: { guias: GuiaTarifa[];
 
   const cambiar = <K extends keyof BorradorPerfil>(campo: K, valor: BorradorPerfil[K]) =>
     setB((x) => ({ ...x, [campo]: valor }));
+
+  // Si la persona contó su historia antes de entrar (web, /talento/empezar), trae de la pestaña lo
+  // que eligió: su capacidad como punto de partida del oficio y sus formas de participar. La
+  // historia se usa en el paso siguiente (/huella). Nada de esto viaja en la URL.
+  const [traido, setTraido] = useState(false);
+  useEffect(() => {
+    const previo = leerBorrador();
+    if (!tieneTrabajo(previo)) return;
+    setB((x) => ({
+      ...x,
+      oficio: x.oficio || previo.capacidad,
+      formas: x.formas.length ? x.formas : previo.formas,
+    }));
+    setTraido(true);
+  }, []);
 
   // Al cambiar de paso, lleva el foco al título para que el lector de pantalla lo anuncie.
   const primerRender = useRef(true);
@@ -149,6 +165,11 @@ export function FormularioPerfil({ guias, presenciales }: { guias: GuiaTarifa[];
                 setHistoriaCv(d.historia);
               }}
             />
+            {traido && (
+              <p role="status" className="rounded-md bg-exito-fondo p-4 text-exito-texto">
+                Trajimos lo que escribiste antes de entrar. Revísalo: tu historia te espera en el paso siguiente.
+              </p>
+            )}
             {historiaCv && (
               <p role="status">
                 Importamos tu experiencia. Revisa los datos y completa las condiciones de trabajo; después podrás armar

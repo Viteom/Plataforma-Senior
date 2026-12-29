@@ -41,7 +41,7 @@ export const VIDEOS_TALENTO: VideoTalento[] = [
     foto: "/web/home/contadora.webp",
     guion:
       "Cuando una organización quiere hablarte de un trabajo, te llega un mensaje de texto. En Oportunidades ves qué necesita y dónde. " +
-      "Si te interesa, toca Me interesa y te proponen una conversación. Si no, toca No me interesa: no pasa nada, tu perfil sigue ahí. " +
+      "Si quieres conversar, toca Acepto conversar: eso no te compromete a trabajar. Si no, toca No me interesa: no pasa nada, tu perfil sigue ahí. " +
       "Antes de empezar, Kánna revisa que el acuerdo sea justo.",
   },
   {

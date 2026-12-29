@@ -1,10 +1,11 @@
-import { Pause, Pencil, Play, X } from "lucide-react";
+import { Pencil, X } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import { BotonSalir } from "@/components/layout/boton-salir";
 import { Pantalla } from "@/components/layout/pantalla";
+import { Disponibilidad, type EstadoPerfil } from "@/components/talento/disponibilidad";
 import { Button } from "@/components/ui/button";
 import { nombreCapa, ORDEN_CAPAS } from "@/lib/capas";
 import { listarOportunidades } from "@/lib/datos/consultas";
@@ -13,7 +14,7 @@ import type { GuiaTarifa } from "@/lib/formas";
 import type { Hogar, SituacionIngresos } from "@/lib/ingresos";
 import { crearClienteServidor } from "@/lib/supabase/server";
 
-import { cambiarEstado, cambiarVisibilidad, quitarEtiqueta } from "./acciones";
+import { cambiarVisibilidad, quitarEtiqueta } from "./acciones";
 import { MiPerfilDemo } from "./demo";
 import {
   Seccion,
@@ -95,28 +96,9 @@ export default async function MiPerfil() {
             {reservado ? "Cambiar a visible" : "Cambiar a reservado"}
           </Button>
         </form>
-        {perfil.estado === "borrador" ? (
-          <p className="rounded-md bg-surface p-4">
-            Las empresas todavía no ven tu perfil: falta confirmar tu huella de experiencia.{" "}
-            <Link href="/huella" className="font-bold underline underline-offset-4">
-              Contar mi historia
-            </Link>
-          </p>
-        ) : (
-          <form action={cambiarEstado} className="flex flex-col gap-2">
-            <p>
-              {perfil.estado === "pausado"
-                ? "Tu perfil está en pausa: ninguna empresa lo ve."
-                : "Tu perfil está disponible para las empresas."}
-            </p>
-            <input type="hidden" name="estado" value={perfil.estado === "pausado" ? "publicado" : "pausado"} />
-            <Button type="submit" variant="suave" size="normal" className="self-start">
-              {perfil.estado === "pausado" ? <Play aria-hidden /> : <Pause aria-hidden />}
-              {perfil.estado === "pausado" ? "Volver a mostrar mi perfil" : "Pausar mi perfil"}
-            </Button>
-          </form>
-        )}
       </Seccion>
+
+      <Disponibilidad estado={perfil.estado as EstadoPerfil} />
 
       <SeccionFoto fotoUrl={fotoUrl} reservado={reservado} />
 

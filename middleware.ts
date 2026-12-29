@@ -2,7 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 import { actividadVigente, crearActividad, COOKIE_ACTIVIDAD, opcionesCookieActividad } from "@/lib/auth/inactividad";
-import { decidirRuta, ENTRADA_EQUIPO, esPublica, esRolEquipo, type Rol } from "@/lib/auth/rutas";
+import { conMotivo, decidirRuta, ENTRADA_EQUIPO, esPublica, esRolEquipo, type Rol } from "@/lib/auth/rutas";
 import { politicaContenido } from "@/lib/privacidad/cabeceras";
 import { SUPABASE_ANON_KEY, SUPABASE_URL, supabaseConfigurado } from "@/lib/supabase/config";
 
@@ -73,8 +73,9 @@ export async function middleware(request: NextRequest) {
   }
 
   const destino = decidirRuta(pathname, rol, segundoFactor);
-  return destino ? redirigir(request, respuesta, destino) : respuesta;
+  return destino ? redirigir(request, respuesta, conMotivo(pathname, destino)) : respuesta;
 }
+
 
 function redirigir(request: NextRequest, respuesta: NextResponse, destino: string) {
   const redireccion = NextResponse.redirect(new URL(destino, request.url));

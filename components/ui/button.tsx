@@ -4,6 +4,8 @@ import * as React from "react";
 
 import { cn } from "@/lib/utils";
 
+import { BotonEnvio } from "./boton-envio";
+
 // Primario y secundario miden 56 px; todo lo demás, mínimo 44 px.
 // Una sola variante "primario" visible por pantalla. Responden al presionar (active), no solo al
 // pasar el mouse: en celular no hay mouse.
@@ -38,7 +40,8 @@ type ButtonProps = React.ComponentProps<"button"> &
   VariantProps<typeof buttonVariants> & { asChild?: boolean };
 
 function Button({ className, variant, size, ancho, asChild = false, ...props }: ButtonProps) {
-  const Comp = asChild ? Slot : "button";
+  // Los de envío no se pueden tocar dos veces mientras el formulario está enviando.
+  const Comp = asChild ? Slot : props.type === "submit" ? BotonEnvio : "button";
   return <Comp className={cn(buttonVariants({ variant, size, ancho }), className)} {...props} />;
 }
 
